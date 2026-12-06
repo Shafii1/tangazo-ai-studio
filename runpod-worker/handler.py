@@ -262,7 +262,12 @@ async def _edge_save(text: str, voice: str, output: Path, timeout: float) -> Non
 
 def edge_synthesize(text: str, voice: str, output: Path) -> None:
     timeout = float(os.getenv("EDGE_TTS_TIMEOUT", "45"))
-    asyncio.run(_edge_save(text, voice, output, timeout))
+    # RunPod invokes the handler from an asyncio event loop. asyncio.run()
+    # cannot be nested there, so run edge-tts in a short-lived worker thread.
+    import concurrent.futures
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        pool.submit(asyncio.run, _edge_save(text, voice, output, timeout)).result()
     if not output.exists() or output.stat().st_size < 1024:
         raise RuntimeError("Edge-TTS imerudisha faili tupu")
 
