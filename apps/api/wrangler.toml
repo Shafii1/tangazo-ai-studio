@@ -1,0 +1,62 @@
+name = "tangazo-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# Custom domain for the API. The zone `sharuma.com` must be on this
+# Cloudflare account. If it is not, remove this block and use the
+# workers.dev URL while you move the DNS.
+routes = [
+  { pattern = "api.studio.sharuma.com", custom_domain = true },
+  { pattern = "studio.sharuma.com/*", zone_name = "sharuma.com" },
+  { pattern = "sw.studio.sharuma.com", custom_domain = true }
+]
+
+# Replace with the ID printed by:
+#   wrangler d1 create tangazo-db
+[[d1_databases]]
+binding = "DB"
+database_name = "tangazo-db"
+database_id = "deab9dad-64a9-4aac-adb9-17a8de404229"
+
+# Create with:
+#   wrangler r2 bucket create tangazo-media
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "tangazo-media"
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+APP_ENV = "production"
+APP_ORIGINS = "https://studio.sharuma.com,https://sw.studio.sharuma.com"
+APP_URL = "https://studio.sharuma.com"
+API_PUBLIC_URL = "https://api.studio.sharuma.com"
+COOKIE_SAMESITE = "Lax"
+COOKIE_DOMAIN = ".studio.sharuma.com"
+GROQ_MODEL = "openai/gpt-oss-120b"
+GROQ_MODERATION_MODEL = "openai/gpt-oss-safeguard-20b"
+MODERATION_STRICT = "true"
+RUNPOD_MODE = "runpod"
+SOCIAL_PROVIDER = "postpeer"
+POST_JITTER_SECONDS = "900"
+AUTOPILOT_CREDITS_PER_POST = "2"
+PAYMENTS_MOCK = "false"
+PAYMENT_PROVIDER = "settlo"
+PAYMENT_CURRENCY = "TZS"
+SETTLO_API_BASE = "https://api.settlopay.co.tz"
+SETTLO_VERSION = "2026-04-29"
+R2_ACCOUNT_ID = "efb21159476c1c231515da2e19eff647"
+R2_BUCKET_NAME = "tangazo-media"
+R2_PUBLIC_URL = "https://media.studio.sharuma.com"
+CREDITS_PER_1MIN = "10"
+CREDITS_PER_APP_DEMO = "12"
+CREDITS_PER_5MIN = "60"
+SIGNUP_BONUS_CREDITS = "30"
+MAX_ACTIVE_VIDEOS_PER_USER = "3"
+VIDEO_RETENTION_DAYS = "14"
+CLEANUP_ENABLED = "false"
+
+# Secrets are set with `wrangler secret put NAME` (production) or in
+# apps/api/.dev.vars (local). Never commit them.

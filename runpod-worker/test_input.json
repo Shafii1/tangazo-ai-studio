@@ -1,0 +1,28 @@
+{
+  "input": {
+    "action": "generate_video",
+    "video_id": "vid_local_test",
+    "mode": "1min_ad",
+    "voice": "sw-TZ-DaudiNeural",
+    "script_text": "Watanzania wengi wanapoteza muda kufuatilia mauzo kwa mkono. Leo nataka kukuonyesha jinsi dashboard yetu inavyorahisisha kila kitu. Fungua app, bofya mauzo, na uone taarifa zote mahali pamoja. Anza leo.",
+    "scenes": [
+      {
+        "index": 0,
+        "narration": "Watanzania wengi wanapoteza muda kufuatilia mauzo kwa mkono. Leo nataka kukuonyesha jinsi dashboard yetu inavyorahisisha kila kitu.",
+        "visual": "Talking head avatar",
+        "duration_seconds": 30
+      },
+      {
+        "index": 1,
+        "narration": "Fungua app, bofya mauzo, na uone taarifa zote mahali pamoja. Anza leo.",
+        "visual": "Phone screen recording",
+        "duration_seconds": 30
+      }
+    ],
+    "avatar_url": "https://example.com/avatar.jpg",
+    "screen_recording_url": null,
+    "device_type": "none",
+    "output_key": "videos/local/test.mp4",
+    "output_content_type": "video/mp4"
+  }
+}

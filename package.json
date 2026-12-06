@@ -1,0 +1,20 @@
+{
+  "name": "tangazo-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "East Africa AI Content Studio & Social Auto-Poster SaaS",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "typecheck": "npm --workspace apps/api run typecheck && npm --workspace apps/web run typecheck",
+    "db:migrate:local": "npm --workspace apps/api run db:migrate:local",
+    "db:migrate:remote": "npm --workspace apps/api run db:migrate:remote"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
