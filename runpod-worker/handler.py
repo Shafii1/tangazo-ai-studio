@@ -1100,9 +1100,12 @@ def handler(job: dict) -> dict:
         avatar_video = work_dir / "avatar.mp4"
         concat_video(scene_videos, avatar_video, work_dir)
 
-        progress(job, 74, "Whisper inaandika captions za Kiswahili...")
         subs_path = work_dir / "subs.ass"
-        write_ass(voice_path, subs_path, script_fallback=script_text or scenes[0]["narration"])
+        if os.getenv("BURN_SUBTITLES", "true").lower() in ("1", "true", "yes"):
+            progress(job, 74, "Whisper inaandika captions za Kiswahili...")
+            write_ass(voice_path, subs_path, script_fallback=script_text or scenes[0]["narration"])
+        else:
+            log("Subtitles disabled; skipping Whisper/captions")
 
         progress(job, 84, "FFmpeg inaunganisha video ya mwisho...")
         final_path = work_dir / "final.mp4"
